@@ -9,17 +9,21 @@ import {
   FolderGit2, Users, Building2, Workflow, ArrowRight
 } from 'lucide-react'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
+import { BrowserRouter as Router, Routes, Route, useNavigate } from 'react-router-dom'
+import LoginPage from './pages/LoginPage'
+import SignupPage from './pages/SignupPage'
 import './App.css'
 
-function App() {
+function LandingPage() {
   const { t, i18n } = useTranslation()
   const { theme, setTheme } = useTheme()
   const [isLoading, setIsLoading] = useState(true)
+  const navigate = useNavigate()
 
   useEffect(() => {
     // Ensuring dark theme is explicitly set if somehow missed
     if (theme !== 'dark') setTheme('dark')
-    
+
     // Loader timeout
     const timer = setTimeout(() => setIsLoading(false), 2000)
     return () => clearTimeout(timer)
@@ -67,7 +71,7 @@ function App() {
       </AnimatePresence>
 
       <div className="min-h-screen bg-[#0a0a0a] text-slate-50 font-sans selection:bg-indigo-500 selection:text-white overflow-x-hidden">
-        
+
         {/* Navigation */}
         <motion.nav 
           initial={{ y: -100, opacity: 0 }}
@@ -90,7 +94,7 @@ function App() {
             <a href="#features" className="hidden md:block text-sm font-medium text-slate-400 hover:text-indigo-400 transition-colors">
               {t('nav.features')}
             </a>
-            
+
             <div className="flex items-center gap-3">
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
@@ -107,10 +111,17 @@ function App() {
                 </DropdownMenuContent>
               </DropdownMenu>
 
-              <Button variant="ghost" className="hidden sm:flex text-sm font-medium hover:bg-white/5 rounded-full px-5">
+              <Button 
+                variant="ghost" 
+                className="hidden sm:flex text-sm font-medium hover:bg-white/5 rounded-full px-5"
+                onClick={() => navigate('/login')}
+              >
                 {t('nav.signIn')}
               </Button>
-              <Button className="bg-white text-slate-900 hover:bg-slate-100 rounded-full px-6 shadow-xl shadow-white/10 transition-all hover:scale-105 active:scale-95">
+              <Button 
+                className="bg-white text-slate-900 hover:bg-slate-100 rounded-full px-6 shadow-xl shadow-white/10 transition-all hover:scale-105 active:scale-95"
+                onClick={() => navigate('/signup')}
+              >
                 {t('nav.getStarted')}
               </Button>
             </div>
@@ -129,7 +140,7 @@ function App() {
             transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 1 }}
             className="absolute top-0 right-0 w-[600px] h-[600px] bg-cyan-400/10 blur-[100px] rounded-full pointer-events-none" 
           />
-          
+
           <motion.div 
             variants={staggerContainer}
             initial="hidden"
@@ -139,17 +150,25 @@ function App() {
             <motion.h1 variants={fadeInUp} className="text-6xl md:text-8xl font-black tracking-tighter text-white mb-8 leading-[1.1]">
               {t('hero.title1')} <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 to-cyan-400">{t('hero.title2')}</span>
             </motion.h1>
-            
+
             <motion.p variants={fadeInUp} className="text-xl md:text-2xl text-slate-400 mb-12 max-w-3xl leading-relaxed font-medium">
               {t('hero.subtitle')}
             </motion.p>
 
             <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row gap-5">
-              <Button size="lg" className="h-14 px-10 text-lg bg-indigo-600 hover:bg-indigo-700 text-white rounded-full shadow-lg shadow-indigo-500/25 transition-all hover:-translate-y-1 group">
+              <Button 
+                size="lg" 
+                className="h-14 px-10 text-lg bg-indigo-600 hover:bg-indigo-700 text-white rounded-full shadow-lg shadow-indigo-500/25 transition-all hover:-translate-y-1 group"
+                onClick={() => navigate('/signup')}
+              >
                 <Rocket className="mr-2 h-5 w-5 group-hover:animate-bounce" />
                 {t('hero.startBuilding')}
               </Button>
-              <Button variant="outline" size="lg" className="h-14 px-10 text-lg border-2 border-white/10 hover:border-white/20 hover:bg-white/5 text-white rounded-full transition-all hover:-translate-y-1">
+              <Button 
+                variant="outline" 
+                size="lg" 
+                className="h-14 px-10 text-lg border-2 border-white/10 hover:border-white/20 hover:bg-white/5 text-white rounded-full transition-all hover:-translate-y-1"
+              >
                 <Search className="mr-2 h-5 w-5" />
                 {t('hero.exploreTalent')}
               </Button>
@@ -291,7 +310,7 @@ function App() {
                 <p className="text-slate-400 leading-relaxed">{t('flow.step3.desc')}</p>
               </motion.div>
             </motion.div>
-            
+
             <motion.div 
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
@@ -335,7 +354,7 @@ function App() {
                 <h3 className="text-2xl font-bold text-white mb-4">{t('feat.f1.title')}</h3>
                 <p className="text-lg text-slate-400">{t('feat.f1.desc')}</p>
               </motion.div>
-              
+
               <motion.div variants={fadeInUp} className="p-10 rounded-3xl bg-[#141414] border border-white/5 hover:border-cyan-500/50 transition-colors group">
                 <div className="w-16 h-16 rounded-xl bg-black border border-white/10 flex items-center justify-center mb-8 group-hover:scale-110 transition-transform shadow-sm">
                   <BarChart className="w-8 h-8 text-cyan-500" />
@@ -375,7 +394,7 @@ function App() {
             transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
             className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-indigo-600/10 blur-[120px] rounded-full pointer-events-none" 
           />
-          
+
           <motion.div 
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
@@ -470,7 +489,7 @@ function App() {
             >
               {t('proof.title')}
             </motion.h2>
-            
+
             <motion.div 
               variants={staggerContainer}
               initial="hidden"
@@ -541,7 +560,7 @@ function App() {
             transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
             className="absolute right-0 top-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-cyan-500/10 blur-[100px] rounded-full pointer-events-none" 
           />
-          
+
           <motion.div 
             initial={{ opacity: 0, y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -555,13 +574,21 @@ function App() {
             <p className="text-2xl text-indigo-200 font-light mb-12">
               {t('cta.desc1')} <strong className="text-white font-bold">{t('cta.desc2')}</strong>
             </p>
-            
+
             <div className="flex flex-col sm:flex-row justify-center gap-5">
-              <Button size="lg" className="h-16 px-12 text-xl bg-gradient-to-r from-indigo-500 to-cyan-500 hover:from-indigo-600 hover:to-cyan-600 text-white rounded-full shadow-xl shadow-indigo-500/25 transition-all hover:scale-105">
+              <Button 
+                size="lg" 
+                className="h-16 px-12 text-xl bg-gradient-to-r from-indigo-500 to-cyan-500 hover:from-indigo-600 hover:to-cyan-600 text-white rounded-full shadow-xl shadow-indigo-500/25 transition-all hover:scale-105"
+                onClick={() => navigate('/signup')}
+              >
                 <Rocket className="mr-2 h-6 w-6" />
                 {t('cta.btn1')}
               </Button>
-              <Button variant="outline" size="lg" className="h-16 px-12 text-xl border-2 border-white/20 hover:border-white/40 hover:bg-white/10 text-white rounded-full transition-all hover:scale-105 backdrop-blur-sm bg-white/5">
+              <Button 
+                variant="outline" 
+                size="lg" 
+                className="h-16 px-12 text-xl border-2 border-white/20 hover:border-white/40 hover:bg-white/10 text-white rounded-full transition-all hover:scale-105 backdrop-blur-sm bg-white/5"
+              >
                 {t('cta.btn2')}
               </Button>
             </div>
@@ -596,7 +623,7 @@ function App() {
                   </p>
                 </div>
               </div>
-              
+
               <div className="flex gap-12 md:gap-24 text-center md:text-left">
                 <div className="flex flex-col gap-4">
                   <h5 className="font-bold text-white">{t('foot.plat')}</h5>
@@ -612,7 +639,7 @@ function App() {
                 </div>
               </div>
             </motion.div>
-            
+
             <motion.div 
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
@@ -631,6 +658,18 @@ function App() {
 
       </div>
     </>
+  )
+}
+
+function App() {
+  return (
+    <Router>
+      <Routes>
+        <Route path="/" element={<LandingPage />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/signup" element={<SignupPage />} />
+      </Routes>
+    </Router>
   )
 }
 
