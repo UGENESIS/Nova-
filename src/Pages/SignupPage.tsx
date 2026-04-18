@@ -143,7 +143,7 @@ const SignupPage: React.FC = () => {
                   placeholder="John Doe"
                   required
                 />
-              </div>
+              </div>git 
             </div>
 
             <div>
